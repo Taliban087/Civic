@@ -143,8 +143,8 @@
     top: 0;
     z-index: 30;
     background: rgba(0, 0, 0, 0.88);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border-bottom: 1px solid var(--border);
     padding: 10px 14px;
     display: flex;
@@ -2374,8 +2374,8 @@
     border-radius: 20px;
     background: rgba(15, 15, 17, 0.90);
     border: 1px solid var(--border-strong);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     box-shadow: 0 12px 34px rgba(0, 0, 0, 0.60);
   }
   [data-theme="light"] .bottom-nav {
@@ -2710,8 +2710,8 @@
     top: 57px;
     z-index: 28;
     background: rgba(8, 8, 10, 0.90);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border-bottom: 1px solid var(--border);
     padding: 7px 10px;
   }
@@ -3239,8 +3239,8 @@
     border-radius: 20px !important;
     padding: 6px !important;
     background: rgba(14, 14, 16, 0.92) !important;
-    backdrop-filter: blur(20px) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65) !important;
   }
   [data-theme="light"] .top-nav-bar {
@@ -3331,8 +3331,8 @@
     border-radius: 0 !important;
     padding: 8px 12px calc(62px + env(safe-area-inset-bottom, 0px)) !important;
     background: rgba(10, 10, 12, 0.96) !important;
-    backdrop-filter: blur(22px) !important;
-    -webkit-backdrop-filter: blur(22px) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.60) !important;
     -webkit-transform: translateZ(0);
     transform: translateZ(0);
@@ -3425,8 +3425,8 @@
     border-radius: 0 !important;
     padding: 6px 14px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
     background: rgba(8, 8, 10, 0.94) !important;
-    backdrop-filter: blur(20px) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.45) !important;
   }
   [data-theme="light"] .top-nav-bar {
@@ -4980,12 +4980,12 @@
   }
   /* Lighter blur for fast 60fps scrolling on mid-range phones */
   .topbar {
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
   .top-nav-bar {
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     background: rgba(10, 10, 12, 0.97) !important;
     padding: 5px 8px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
   }
@@ -5771,6 +5771,43 @@
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
     line-height: 1.15;
+  }
+
+
+  /* =========================================================
+     INSTANT LAUNCH & ZERO-JITTER STABILITY PATCH
+     ========================================================= */
+  html, body {
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    background: var(--bg-elevated) !important;
+    contain: layout style;
+  }
+  .top-nav-bar {
+    background: rgba(12, 12, 15, 0.96) !important;
+    contain: layout style;
+  }
+  [data-theme="light"] .top-nav-bar {
+    background: rgba(255, 255, 255, 0.97) !important;
+  }
+  .ex-hero-card {
+    contain: layout style;
+  }
+  .ex-hero-val {
+    min-height: 40px;
+    line-height: 40px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    contain: layout style;
+  }
+  .page {
+    contain: layout style;
+  }
+  .page.active {
+    animation: none !important;
   }
 
 </style>
@@ -7092,8 +7129,8 @@ function fmt(n) {
   return num.toLocaleString('en-PK');
 }
 
-const EMBEDDED_BACKUP_DATA = {"settings":{"businessName":"Hamza","carName":"Civic X","carPlate":"DLF 087","commissionPct":20},"bookings":[{"id":"id_m419rr7","receiptNo":"0020","date":"2026-12-03","endDate":"2026-12-03","agent":"KK","shift":"Night Shift (12h)","rent":5000,"deposit":0,"route":"Lahore","received":4000,"notes":""},{"id":"id_it8oh1s","receiptNo":"0021","date":"2026-12-04","endDate":"2026-12-07","agent":"KK","shift":"24 Hours Shift","rent":47000,"deposit":0,"route":"Muzaffarabad","received":37600,"notes":""},{"id":"id_uusjj21","receiptNo":"0022","date":"2026-12-10","endDate":"2026-12-10","agent":"KK","shift":"Night Shift (12h)","rent":4500,"deposit":0,"route":"Lahore","received":3600,"notes":""},{"id":"id_h5zf7py","receiptNo":"0023","date":"2026-12-11","endDate":"2026-12-11","agent":"KK","shift":"Day Shift (12h)","rent":8000,"deposit":0,"route":"Lahore","received":6400,"notes":""},{"id":"id_d3crn8e","receiptNo":"0024","date":"2026-12-12","endDate":"2026-12-12","agent":"KK","shift":"Day Shift (12h)","rent":8000,"deposit":0,"route":"Bhawana","received":6400,"notes":""},{"id":"id_2ms8v0l","receiptNo":"0025","date":"2026-12-14","endDate":"2026-12-14","agent":"KK","shift":"24 Hours Shift","rent":12500,"deposit":0,"route":"Muridke","received":10000,"notes":""},{"id":"id_rzgpuhb","receiptNo":"0026","date":"2026-12-18","endDate":"2026-12-18","agent":"KK","shift":"Day Shift (12h)","rent":9000,"deposit":0,"route":"Okara","received":7200,"notes":"","payments":[{"id":"id_lq4vah7","date":"2026-12-27","amount":7200,"note":"Easypaisa","batchId":"pay_id_n337nub"}]},{"id":"id_35cutce","date":"2026-12-19","endDate":"2026-12-19","agent":"KK","shift":"24 Hours Shift","rent":12000,"deposit":0,"route":"Kasur-Farooqabad","received":7800,"notes":"","receiptNo":"0027","payments":[{"id":"id_0qvx396","date":"2026-12-27","amount":7800,"note":"Easypaisa","batchId":"pay_id_n337nub"}]},{"id":"id_ectd18w","receiptNo":"0028","date":"2026-12-20","endDate":"2026-12-20","agent":"KK","shift":"Day Shift (12h)","rent":8000,"deposit":0,"route":"Lahore","received":0,"notes":""},{"id":"id_grudr16","date":"2026-12-21","endDate":"2026-12-21","agent":"KK","shift":"Day Shift (12h)","rent":8000,"deposit":0,"route":"Lahore-Muridke","received":0,"notes":"","receiptNo":"0029"},{"id":"id_1v0u8ah","receiptNo":"0030","date":"2026-12-22","endDate":"2026-12-22","agent":"Sikander","shift":"24 Hours Shift","rent":12000,"deposit":0,"route":"Faisalabad","received":9600,"notes":""},{"id":"id_tscm5a3","receiptNo":"0031","date":"2026-12-24","endDate":"2026-12-24","agent":"Sikander","shift":"Day Shift (12h)","rent":8000,"deposit":0,"route":"Sheikhupura","received":6400,"notes":""},{"id":"id_evks76p","date":"2026-12-24","endDate":"2026-12-24","agent":"KK","shift":"Night Shift (12h)","rent":4500,"commissionPct":20,"deposit":0,"route":"Lahore","received":0,"notes":"","receiptNo":"0032"},{"id":"id_5vhdq9j","receiptNo":"0033","date":"2026-12-25","endDate":"2026-12-25","agent":"KK","shift":"Day Shift (12h)","rent":8000,"deposit":0,"route":"Sheikhupura","received":0,"notes":""},{"id":"id_gqcjdlq","date":"2026-12-26","endDate":"2026-12-26","agent":"KK","shift":"24 Hours Shift","rent":13000,"commissionPct":20,"deposit":0,"route":"Lahore","received":0,"notes":"","receiptNo":"0034"},{"id":"id_qk3hnel","date":"2026-12-27","endDate":"2026-12-27","agent":"Sikander","shift":"24 Hours Shift","rent":11500,"deposit":0,"route":"Gujranwala","received":9200,"notes":"","receiptNo":"0035"},{"id":"id_j84ikjw","date":"2026-12-30","endDate":"2026-12-30","agent":"Sikander","shift":"24 Hours Shift","rent":12000,"commissionPct":20,"deposit":0,"route":"Local City","received":0,"payments":[],"notes":""},{"id":"id_m9j5equ","date":"2026-12-28","endDate":"2026-12-28","agent":"Sikander","shift":"Day Shift (12h)","rent":7500,"deposit":0,"route":"Sheikhupura","received":6000,"notes":"","receiptNo":"0036"},{"id":"id_tmg47j6","date":"2026-12-28","endDate":"2026-12-28","agent":"Sikander","shift":"Night Shift (12h)","rent":2000,"commissionPct":0,"deposit":0,"route":"Sharaqpur","received":2000,"notes":"Sikandar Self","receiptNo":"0037"},{"id":"id_493yrku","date":"2026-11-01","endDate":"2026-11-01","agent":"KK","shift":"Day Shift (12h)","rent":10000,"commissionPct":20,"deposit":0,"route":"Faisalabad","received":8000,"notes":"","receiptNo":"0001"},{"id":"id_p2cf9vl","date":"2026-11-02","endDate":"2026-11-02","agent":"KK","shift":"Day Shift (12h)","rent":5000,"commissionPct":20,"deposit":0,"route":"Local City","received":4000,"notes":"Workshop","receiptNo":"0002"},{"id":"id_ds6yzg5","date":"2026-11-04","endDate":"2026-11-04","agent":"KK","shift":"Night Shift (12h)","rent":5000,"commissionPct":20,"deposit":0,"route":"Lahore","received":4000,"notes":"","receiptNo":"0003"},{"id":"id_8we9jod","date":"2026-11-05","endDate":"2026-11-05","agent":"KK","shift":"Night Shift (12h)","rent":5000,"commissionPct":20,"deposit":0,"route":"Local City","received":4000,"notes":"","receiptNo":"0004"},{"id":"id_masb27k","date":"2026-11-06","endDate":"2026-11-06","agent":"KK","shift":"Night Shift (12h)","rent":7500,"commissionPct":20,"deposit":0,"route":"Lahore","received":6000,"notes":"","receiptNo":"0005"},{"id":"id_0njb26a","date":"2026-11-07","endDate":"2026-11-07","agent":"KK","shift":"Day Shift (12h)","rent":9000,"commissionPct":20,"deposit":0,"route":"Gujranwala","received":7200,"notes":"","receiptNo":"0006"},{"id":"id_b6x2d9w","date":"2026-11-08","endDate":"2026-11-08","agent":"KK","shift":"Day Shift (12h)","rent":8000,"commissionPct":20,"deposit":0,"route":"Warbutton","received":6400,"notes":"","receiptNo":"0007"},{"id":"id_s2sdcba","date":"2026-11-12","endDate":"2026-11-12","agent":"KK","shift":"24 Hours Shift","rent":12000,"commissionPct":20,"deposit":0,"route":"Local City","received":9600,"notes":"","receiptNo":"0008"},{"id":"id_6hqfedj","date":"2026-11-13","endDate":"2026-11-13","agent":"KK","shift":"24 Hours Shift","rent":11000,"commissionPct":20,"deposit":0,"route":"Lahore","received":8800,"notes":"","receiptNo":"0009"},{"id":"id_oo0nxrb","date":"2026-11-14","endDate":"2026-11-14","agent":"KK","shift":"24 Hours Shift","rent":11000,"commissionPct":20,"deposit":0,"route":"Local City","received":8800,"notes":"","receiptNo":"0010"},{"id":"id_g5ya3h4","date":"2026-11-15","endDate":"2026-11-15","agent":"KK","shift":"Day Shift (12h)","rent":8000,"commissionPct":20,"deposit":0,"route":"Phularwan","received":6400,"notes":"","receiptNo":"0011"},{"id":"id_pbf1e1y","date":"2026-11-16","endDate":"2026-11-16","agent":"KK","shift":"Night Shift (12h)","rent":8000,"commissionPct":20,"deposit":0,"route":"Lahore Airport","received":6400,"notes":"","receiptNo":"0012"},{"id":"id_apxz7ue","date":"2026-11-17","endDate":"2026-11-17","agent":"KK","shift":"Night Shift (12h)","rent":3000,"commissionPct":0,"deposit":0,"route":"Local City","received":3000,"notes":"","receiptNo":"0013"},{"id":"id_0rb282j","date":"2026-11-18","endDate":"2026-11-18","agent":"KK","shift":"Day Shift (12h)","rent":6000,"commissionPct":16,"deposit":0,"route":"Local City","received":5040,"notes":"","receiptNo":"0014"},{"id":"id_485u855","date":"2026-11-25","endDate":"2026-11-25","agent":"KK","shift":"Day Shift (12h)","rent":7000,"commissionPct":20,"deposit":0,"route":"Khangan Dogran","received":5600,"notes":"","receiptNo":"0015"},{"id":"id_m3uaci5","date":"2026-11-27","endDate":"2026-11-27","agent":"KK","shift":"Day Shift (12h)","rent":8000,"commissionPct":20,"deposit":0,"route":"Gujranwala","received":6400,"notes":"","receiptNo":"0016"},{"id":"id_iteyanh","date":"2026-11-28","endDate":"2026-11-28","agent":"KK","shift":"Day Shift (12h)","rent":8000,"commissionPct":20,"deposit":0,"route":"Local City","received":6400,"notes":"","receiptNo":"0017"},{"id":"id_qedcuk0","date":"2026-11-28","endDate":"2026-11-28","agent":"KK","shift":"Night Shift (12h)","rent":5000,"commissionPct":20,"deposit":0,"route":"Local City","received":4000,"notes":"","receiptNo":"0018"},{"id":"id_tpdh80c","date":"2026-11-29","endDate":"2026-11-29","agent":"KK","shift":"Night Shift (12h)","rent":4500,"commissionPct":20,"deposit":0,"route":"Local City","received":3600,"notes":"","receiptNo":"0019"},{"id":"id_ckaqkcx","date":"2026-12-31","endDate":"2026-12-31","agent":"Sikander","shift":"Day Shift (12h)","rent":8000,"commissionPct":20,"deposit":0,"route":"Local City","received":0,"payments":[],"notes":""},{"id":"id_aa4uoip","date":"2026-12-31","endDate":"2026-12-31","agent":"Sikander","shift":"Night Shift (12h)","rent":6000,"commissionPct":20,"deposit":0,"route":"Lahore","received":0,"payments":[],"notes":""},{"id":"id_536cm1c","date":"2027-01-01","endDate":"2027-01-01","agent":"Sikander","shift":"Day Shift (12h)","rent":1,"commissionPct":20,"deposit":0,"route":"Lahore","received":0,"payments":[],"notes":""}],"expenses":[{"id":"id_3abhy7n","date":"2026-12-01","type":"home","category":"Waleed","amount":30000,"note":"Pocket Money Dec","photoData":""},{"id":"id_wq6g9to","date":"2026-12-08","type":"wash","category":"Wash","amount":1000,"note":""},{"id":"id_hgkzabh","date":"2026-12-15","type":"home","category":"Waleed","amount":13500,"note":"Bus Dec","photoData":""},{"id":"id_uvf4d8g","date":"2026-12-15","type":"car","category":"Fuel / Petrol","amount":1000,"note":"For Repair"},{"id":"id_pomk91j","date":"2026-12-15","type":"car","category":"Other Expense","amount":9000,"note":"Coil & Wheel Bearing"},{"id":"id_zazoz4m","date":"2026-12-15","type":"wash","category":"Wash","amount":500,"note":""},{"id":"id_4iyhnz5","date":"2026-12-22","type":"car","category":"Other Expense","amount":600,"note":"Puncture"},{"id":"id_iqnx40r","date":"2026-12-23","type":"home","category":"Waleed","amount":5000,"note":"Pocket Money Dec","photoData":""},{"id":"id_33n8dzt","date":"2026-12-23","type":"car","category":"Maintenance / Oil","amount":7250,"note":"Engine Oil"},{"id":"id_rkc2gab","date":"2026-12-23","type":"car","category":"Fuel / Petrol","amount":1750,"note":"Fuel Repair"},{"id":"id_plkchgr","date":"2026-12-23","type":"car","category":"Other Expense","amount":7000,"note":"Plugs & Tunning"},{"id":"id_am65u5h","date":"2026-12-25","type":"other","category":"Others","amount":5000,"note":"Wedding Fuel"},{"id":"id_eei8bwh","date":"2026-12-28","type":"wash","category":"Wash","amount":300,"note":""},{"id":"id_f6w0yx5","date":"2026-12-28","type":"car","category":"Maintenance / Oil","amount":800,"note":"Heater On"},{"id":"id_bjpau81","date":"2026-12-29","type":"home","category":"Waleed","amount":1500,"note":"Pocket Money Dec","photoData":""},{"id":"id_zb8hfi8","date":"2026-11-04","type":"other","category":"Others","amount":2000,"note":"Madia & Hamza Dinner"},{"id":"id_w9qwtgf","date":"2026-11-08","type":"other","category":"Others","amount":33000,"note":"Farhan’s Wedding"},{"id":"id_r200u8x","date":"2026-11-08","type":"car","category":"Maintenance / Oil","amount":3300,"note":"Engine Oil"},{"id":"id_jujw07h","date":"2026-11-08","type":"wash","category":"Wash","amount":300,"note":""},{"id":"id_7prmand","date":"2026-11-09","type":"other","category":"Others","amount":1000,"note":"Car Visitors"},{"id":"id_a99ldxb","date":"2026-11-15","type":"other","category":"Others","amount":32000,"note":"Farhan’s Wedding"},{"id":"id_1gph734","date":"2026-11-15","type":"wash","category":"Wash","amount":600,"note":""},{"id":"id_o03inrw","date":"2026-11-15","type":"other","category":"Others","amount":1000,"note":"Hamza & Waleed Dinner"},{"id":"id_gojb9d7","date":"2026-11-16","type":"other","category":"Others","amount":10200,"note":"125 Maintenance"},{"id":"id_zpo1mk9","date":"2026-11-16","type":"wash","category":"Wash","amount":200,"note":""},{"id":"id_asmh3q4","date":"2026-11-20","type":"other","category":"Others","amount":4000,"note":"Wedding Fuel"},{"id":"id_f6tytwg","date":"2026-11-30","type":"car","category":"Maintenance / Oil","amount":7000,"note":"Engine Oil"},{"id":"id_woppz2m","date":"2026-11-21","type":"car","category":"Other Expense","amount":20000,"note":"Engine Seals"}],"maintenance":[{"id":"id_8t2qap0","receiptNo":"0033","agent":"KK","note":"Bumper","amount":2000,"done":true,"date":"2026-12-27"},{"id":"id_wdmwv8k","receiptNo":"0020","agent":"KK","note":"Challan","amount":2000,"done":false,"date":"2026-12-27"},{"id":"id_u8ktv7i","receiptNo":"0021","agent":"KK","note":"Air Press","amount":3000,"done":false,"date":"2026-12-27"},{"id":"id_ac1ylx3","receiptNo":"0020","agent":"KK","note":"Zunair","amount":3000,"done":false,"date":"2026-12-27"}],"customPages":[{"id":"cp_id_2ym2p33","name":"Plot Remaining","createdAt":"2026-12-29","transactions":[{"id":"cpt_id_s1lr3j4","type":"in","category":"","amount":700000,"date":"2026-10-01","note":"For House","returned":false},{"id":"cpt_id_gwg8uqo","type":"out","category":"Loan","amount":160000,"date":"2026-11-01","note":"For Car Purchase","returned":false},{"id":"cpt_id_1cnunir","type":"out","category":"Loan","amount":70000,"date":"2026-11-01","note":"Hamza for Home","returned":false},{"id":"cpt_id_4xkldm9","type":"out","category":"Loan","amount":100000,"date":"2026-11-01","note":"Maida’s Engagement","returned":false},{"id":"cpt_id_pbcknd9","type":"out","category":"Loan","amount":20000,"date":"2026-11-01","note":"Car Tracker","returned":false},{"id":"cpt_id_mszncdt","type":"out","category":"Home Spent","amount":55000,"date":"2026-11-01","note":"Regal City Wooden Works","returned":false},{"id":"cpt_id_g1hgi9g","type":"out","category":"Home Spent","amount":15000,"date":"2026-11-01","note":"Regal City Ceiling Work","returned":false},{"id":"cpt_id_7hh8g6m","type":"out","category":"Loan","amount":140000,"date":"2026-11-20","note":"Farhan’s Wedding","returned":false},{"id":"cpt_id_62n7qoe","type":"out","category":"Loan","amount":30000,"date":"2026-11-20","note":"Waleed Bus & Pocket Money","returned":false}],"passwordHash":"1a262aed012e4be30524c035a9803ad42184147e0813ba37614c00d18d3d91ac"},{"id":"cp_id_atmq5jv","name":"Rana’s","createdAt":"2026-12-29","transactions":[{"id":"cpt_id_ytbiqd4","type":"in","category":"","amount":187000,"date":"2023-12-01","note":"For Trading","returned":false},{"id":"cpt_id_rce161o","type":"out","category":"Other","amount":17500,"date":"2024-10-18","note":"Returned ( Umair )","returned":false},{"id":"cpt_id_94ijq3z","type":"out","category":"Other","amount":100000,"date":"2025-10-24","note":"Returned to Rana","returned":false}],"passwordHash":"1a262aed012e4be30524c035a9803ad42184147e0813ba37614c00d18d3d91ac"},{"id":"cp_id_nygkpcy","name":"Rana’s Investment","createdAt":"2026-12-29","transactions":[{"id":"cpt_id_3tdpi46","type":"in","category":"","amount":1000000,"date":"2026-07-22","note":"Investment","returned":false},{"id":"cpt_id_jleyojh","type":"out","category":"Other","amount":20000,"date":"2026-09-10","note":"Returned ( Phone Instalment)","returned":false},{"id":"cpt_id_ve80of4","type":"out","category":"Other","amount":100000,"date":"2026-09-29","note":"Returned to Brother Acc","returned":false}],"passwordHash":"1a262aed012e4be30524c035a9803ad42184147e0813ba37614c00d18d3d91ac"}]};
-const SEED_VERSION_KEY = 'hamza_civicx_seed_2027_01_01';
+const EMBEDDED_BACKUP_DATA = {"settings": {"businessName": "Hamza", "carName": "Civic X", "carPlate": "DLF 087", "commissionPct": 20}, "bookings": [{"id": "id_m419rr7", "receiptNo": "0020", "date": "2026-12-03", "endDate": "2026-12-03", "agent": "KK", "shift": "Night Shift (12h)", "rent": 5000, "deposit": 0, "route": "Lahore", "received": 4000, "notes": ""}, {"id": "id_it8oh1s", "receiptNo": "0021", "date": "2026-12-04", "endDate": "2026-12-07", "agent": "KK", "shift": "24 Hours Shift", "rent": 47000, "deposit": 0, "route": "Muzaffarabad", "received": 37600, "notes": ""}, {"id": "id_uusjj21", "receiptNo": "0022", "date": "2026-12-10", "endDate": "2026-12-10", "agent": "KK", "shift": "Night Shift (12h)", "rent": 4500, "deposit": 0, "route": "Lahore", "received": 3600, "notes": ""}, {"id": "id_h5zf7py", "receiptNo": "0023", "date": "2026-12-11", "endDate": "2026-12-11", "agent": "KK", "shift": "Day Shift (12h)", "rent": 8000, "deposit": 0, "route": "Lahore", "received": 6400, "notes": ""}, {"id": "id_d3crn8e", "receiptNo": "0024", "date": "2026-12-12", "endDate": "2026-12-12", "agent": "KK", "shift": "Day Shift (12h)", "rent": 8000, "deposit": 0, "route": "Bhawana", "received": 6400, "notes": ""}, {"id": "id_2ms8v0l", "receiptNo": "0025", "date": "2026-12-14", "endDate": "2026-12-14", "agent": "KK", "shift": "24 Hours Shift", "rent": 12500, "deposit": 0, "route": "Muridke", "received": 10000, "notes": ""}, {"id": "id_rzgpuhb", "receiptNo": "0026", "date": "2026-12-18", "endDate": "2026-12-18", "agent": "KK", "shift": "Day Shift (12h)", "rent": 9000, "deposit": 0, "route": "Okara", "received": 7200, "notes": "", "payments": [{"id": "id_lq4vah7", "date": "2026-12-27", "amount": 7200, "note": "Easypaisa", "batchId": "pay_id_n337nub"}]}, {"id": "id_35cutce", "date": "2026-12-19", "endDate": "2026-12-19", "agent": "KK", "shift": "24 Hours Shift", "rent": 12000, "deposit": 0, "route": "Kasur-Farooqabad", "received": 7800, "notes": "", "receiptNo": "0027", "payments": [{"id": "id_0qvx396", "date": "2026-12-27", "amount": 7800, "note": "Easypaisa", "batchId": "pay_id_n337nub"}]}, {"id": "id_ectd18w", "receiptNo": "0028", "date": "2026-12-20", "endDate": "2026-12-20", "agent": "KK", "shift": "Day Shift (12h)", "rent": 8000, "deposit": 0, "route": "Lahore", "received": 0, "notes": ""}, {"id": "id_grudr16", "date": "2026-12-21", "endDate": "2026-12-21", "agent": "KK", "shift": "Day Shift (12h)", "rent": 8000, "deposit": 0, "route": "Lahore-Muridke", "received": 0, "notes": "", "receiptNo": "0029"}, {"id": "id_1v0u8ah", "receiptNo": "0030", "date": "2026-12-22", "endDate": "2026-12-22", "agent": "Sikander", "shift": "24 Hours Shift", "rent": 12000, "deposit": 0, "route": "Faisalabad", "received": 9600, "notes": ""}, {"id": "id_tscm5a3", "receiptNo": "0031", "date": "2026-12-24", "endDate": "2026-12-24", "agent": "Sikander", "shift": "Day Shift (12h)", "rent": 8000, "deposit": 0, "route": "Sheikhupura", "received": 6400, "notes": ""}, {"id": "id_evks76p", "date": "2026-12-24", "endDate": "2026-12-24", "agent": "KK", "shift": "Night Shift (12h)", "rent": 4500, "commissionPct": 20, "deposit": 0, "route": "Lahore", "received": 0, "notes": "", "receiptNo": "0032"}, {"id": "id_5vhdq9j", "receiptNo": "0033", "date": "2026-12-25", "endDate": "2026-12-25", "agent": "KK", "shift": "Day Shift (12h)", "rent": 8000, "deposit": 0, "route": "Sheikhupura", "received": 0, "notes": ""}, {"id": "id_gqcjdlq", "date": "2026-12-26", "endDate": "2026-12-26", "agent": "KK", "shift": "24 Hours Shift", "rent": 13000, "commissionPct": 20, "deposit": 0, "route": "Lahore", "received": 0, "notes": "", "receiptNo": "0034"}, {"id": "id_qk3hnel", "date": "2026-12-27", "endDate": "2026-12-27", "agent": "Sikander", "shift": "24 Hours Shift", "rent": 11500, "deposit": 0, "route": "Gujranwala", "received": 9200, "notes": "", "receiptNo": "0035"}, {"id": "id_j84ikjw", "date": "2026-12-30", "endDate": "2026-12-30", "agent": "Sikander", "shift": "24 Hours Shift", "rent": 12000, "commissionPct": 20, "deposit": 0, "route": "Local City", "received": 0, "payments": [], "notes": "", "receiptNo": "0038"}, {"id": "id_m9j5equ", "date": "2026-12-28", "endDate": "2026-12-28", "agent": "Sikander", "shift": "Day Shift (12h)", "rent": 7500, "deposit": 0, "route": "Sheikhupura", "received": 6000, "notes": "", "receiptNo": "0036"}, {"id": "id_tmg47j6", "date": "2026-12-28", "endDate": "2026-12-28", "agent": "Sikander", "shift": "Night Shift (12h)", "rent": 2000, "commissionPct": 0, "deposit": 0, "route": "Sharaqpur", "received": 2000, "notes": "Sikandar Self", "receiptNo": "0037"}, {"id": "id_493yrku", "date": "2026-11-01", "endDate": "2026-11-01", "agent": "KK", "shift": "Day Shift (12h)", "rent": 10000, "commissionPct": 20, "deposit": 0, "route": "Faisalabad", "received": 8000, "notes": "", "receiptNo": "0001"}, {"id": "id_p2cf9vl", "date": "2026-11-02", "endDate": "2026-11-02", "agent": "KK", "shift": "Day Shift (12h)", "rent": 5000, "commissionPct": 20, "deposit": 0, "route": "Local City", "received": 4000, "notes": "Workshop", "receiptNo": "0002"}, {"id": "id_ds6yzg5", "date": "2026-11-04", "endDate": "2026-11-04", "agent": "KK", "shift": "Night Shift (12h)", "rent": 5000, "commissionPct": 20, "deposit": 0, "route": "Lahore", "received": 4000, "notes": "", "receiptNo": "0003"}, {"id": "id_8we9jod", "date": "2026-11-05", "endDate": "2026-11-05", "agent": "KK", "shift": "Night Shift (12h)", "rent": 5000, "commissionPct": 20, "deposit": 0, "route": "Local City", "received": 4000, "notes": "", "receiptNo": "0004"}, {"id": "id_masb27k", "date": "2026-11-06", "endDate": "2026-11-06", "agent": "KK", "shift": "Night Shift (12h)", "rent": 7500, "commissionPct": 20, "deposit": 0, "route": "Lahore", "received": 6000, "notes": "", "receiptNo": "0005"}, {"id": "id_0njb26a", "date": "2026-11-07", "endDate": "2026-11-07", "agent": "KK", "shift": "Day Shift (12h)", "rent": 9000, "commissionPct": 20, "deposit": 0, "route": "Gujranwala", "received": 7200, "notes": "", "receiptNo": "0006"}, {"id": "id_b6x2d9w", "date": "2026-11-08", "endDate": "2026-11-08", "agent": "KK", "shift": "Day Shift (12h)", "rent": 8000, "commissionPct": 20, "deposit": 0, "route": "Warbutton", "received": 6400, "notes": "", "receiptNo": "0007"}, {"id": "id_s2sdcba", "date": "2026-11-12", "endDate": "2026-11-12", "agent": "KK", "shift": "24 Hours Shift", "rent": 12000, "commissionPct": 20, "deposit": 0, "route": "Local City", "received": 9600, "notes": "", "receiptNo": "0008"}, {"id": "id_6hqfedj", "date": "2026-11-13", "endDate": "2026-11-13", "agent": "KK", "shift": "24 Hours Shift", "rent": 11000, "commissionPct": 20, "deposit": 0, "route": "Lahore", "received": 8800, "notes": "", "receiptNo": "0009"}, {"id": "id_oo0nxrb", "date": "2026-11-14", "endDate": "2026-11-14", "agent": "KK", "shift": "24 Hours Shift", "rent": 11000, "commissionPct": 20, "deposit": 0, "route": "Local City", "received": 8800, "notes": "", "receiptNo": "0010"}, {"id": "id_g5ya3h4", "date": "2026-11-15", "endDate": "2026-11-15", "agent": "KK", "shift": "Day Shift (12h)", "rent": 8000, "commissionPct": 20, "deposit": 0, "route": "Phularwan", "received": 6400, "notes": "", "receiptNo": "0011"}, {"id": "id_pbf1e1y", "date": "2026-11-16", "endDate": "2026-11-16", "agent": "KK", "shift": "Night Shift (12h)", "rent": 8000, "commissionPct": 20, "deposit": 0, "route": "Lahore Airport", "received": 6400, "notes": "", "receiptNo": "0012"}, {"id": "id_apxz7ue", "date": "2026-11-17", "endDate": "2026-11-17", "agent": "KK", "shift": "Night Shift (12h)", "rent": 3000, "commissionPct": 0, "deposit": 0, "route": "Local City", "received": 3000, "notes": "", "receiptNo": "0013"}, {"id": "id_0rb282j", "date": "2026-11-18", "endDate": "2026-11-18", "agent": "KK", "shift": "Day Shift (12h)", "rent": 6000, "commissionPct": 16, "deposit": 0, "route": "Local City", "received": 5040, "notes": "", "receiptNo": "0014"}, {"id": "id_485u855", "date": "2026-11-25", "endDate": "2026-11-25", "agent": "KK", "shift": "Day Shift (12h)", "rent": 7000, "commissionPct": 20, "deposit": 0, "route": "Khangan Dogran", "received": 5600, "notes": "", "receiptNo": "0015"}, {"id": "id_m3uaci5", "date": "2026-11-27", "endDate": "2026-11-27", "agent": "KK", "shift": "Day Shift (12h)", "rent": 8000, "commissionPct": 20, "deposit": 0, "route": "Gujranwala", "received": 6400, "notes": "", "receiptNo": "0016"}, {"id": "id_iteyanh", "date": "2026-11-28", "endDate": "2026-11-28", "agent": "KK", "shift": "Day Shift (12h)", "rent": 8000, "commissionPct": 20, "deposit": 0, "route": "Local City", "received": 6400, "notes": "", "receiptNo": "0017"}, {"id": "id_qedcuk0", "date": "2026-11-28", "endDate": "2026-11-28", "agent": "KK", "shift": "Night Shift (12h)", "rent": 5000, "commissionPct": 20, "deposit": 0, "route": "Local City", "received": 4000, "notes": "", "receiptNo": "0018"}, {"id": "id_tpdh80c", "date": "2026-11-29", "endDate": "2026-11-29", "agent": "KK", "shift": "Night Shift (12h)", "rent": 4500, "commissionPct": 20, "deposit": 0, "route": "Local City", "received": 3600, "notes": "", "receiptNo": "0019"}, {"id": "id_ckaqkcx", "date": "2026-12-31", "endDate": "2026-12-31", "agent": "Sikander", "shift": "Day Shift (12h)", "rent": 8000, "commissionPct": 20, "deposit": 0, "route": "Local City", "received": 0, "payments": [], "notes": "", "receiptNo": "0039"}, {"id": "id_aa4uoip", "date": "2026-12-31", "endDate": "2026-12-31", "agent": "Sikander", "shift": "Night Shift (12h)", "rent": 6000, "commissionPct": 20, "deposit": 0, "route": "Lahore", "received": 0, "payments": [], "notes": "", "receiptNo": "0040"}, {"id": "id_536cm1c", "date": "2027-01-01", "endDate": "2027-01-01", "agent": "Sikander", "shift": "Day Shift (12h)", "rent": 8000, "commissionPct": 20, "deposit": 0, "route": "Lahore", "received": 0, "payments": [], "notes": "", "receiptNo": "0041"}, {"id": "id_x1tek6w", "date": "2027-01-01", "endDate": "2027-01-01", "agent": "Sikander", "shift": "Night Shift (12h)", "rent": 5000, "commissionPct": 20, "deposit": 0, "route": "Lahore", "received": 0, "payments": [], "notes": "", "receiptNo": "0042"}], "expenses": [{"id": "id_3abhy7n", "date": "2026-12-01", "type": "home", "category": "Waleed", "amount": 30000, "note": "Pocket Money Dec", "photoData": ""}, {"id": "id_wq6g9to", "date": "2026-12-08", "type": "wash", "category": "Wash", "amount": 1000, "note": ""}, {"id": "id_hgkzabh", "date": "2026-12-15", "type": "home", "category": "Waleed", "amount": 13500, "note": "Bus Dec", "photoData": ""}, {"id": "id_uvf4d8g", "date": "2026-12-15", "type": "car", "category": "Fuel / Petrol", "amount": 1000, "note": "For Repair"}, {"id": "id_pomk91j", "date": "2026-12-15", "type": "car", "category": "Other Expense", "amount": 9000, "note": "Coil & Wheel Bearing"}, {"id": "id_zazoz4m", "date": "2026-12-15", "type": "wash", "category": "Wash", "amount": 500, "note": ""}, {"id": "id_4iyhnz5", "date": "2026-12-22", "type": "car", "category": "Other Expense", "amount": 600, "note": "Puncture"}, {"id": "id_iqnx40r", "date": "2026-12-23", "type": "home", "category": "Waleed", "amount": 5000, "note": "Pocket Money Dec", "photoData": ""}, {"id": "id_33n8dzt", "date": "2026-12-23", "type": "car", "category": "Maintenance / Oil", "amount": 7250, "note": "Engine Oil"}, {"id": "id_rkc2gab", "date": "2026-12-23", "type": "car", "category": "Fuel / Petrol", "amount": 1750, "note": "Fuel Repair"}, {"id": "id_plkchgr", "date": "2026-12-23", "type": "car", "category": "Other Expense", "amount": 7000, "note": "Plugs & Tunning"}, {"id": "id_am65u5h", "date": "2026-12-25", "type": "other", "category": "Others", "amount": 5000, "note": "Wedding Fuel"}, {"id": "id_eei8bwh", "date": "2026-12-28", "type": "wash", "category": "Wash", "amount": 300, "note": ""}, {"id": "id_f6w0yx5", "date": "2026-12-28", "type": "car", "category": "Maintenance / Oil", "amount": 800, "note": "Heater On"}, {"id": "id_bjpau81", "date": "2026-12-29", "type": "home", "category": "Waleed", "amount": 1500, "note": "Pocket Money Dec", "photoData": ""}, {"id": "id_zb8hfi8", "date": "2026-11-04", "type": "other", "category": "Others", "amount": 2000, "note": "Madia & Hamza Dinner"}, {"id": "id_w9qwtgf", "date": "2026-11-08", "type": "other", "category": "Others", "amount": 33000, "note": "Farhan’s Wedding"}, {"id": "id_r200u8x", "date": "2026-11-08", "type": "car", "category": "Maintenance / Oil", "amount": 3300, "note": "Engine Oil"}, {"id": "id_jujw07h", "date": "2026-11-08", "type": "wash", "category": "Wash", "amount": 300, "note": ""}, {"id": "id_7prmand", "date": "2026-11-09", "type": "other", "category": "Others", "amount": 1000, "note": "Car Visitors"}, {"id": "id_a99ldxb", "date": "2026-11-15", "type": "other", "category": "Others", "amount": 32000, "note": "Farhan’s Wedding"}, {"id": "id_1gph734", "date": "2026-11-15", "type": "wash", "category": "Wash", "amount": 600, "note": ""}, {"id": "id_o03inrw", "date": "2026-11-15", "type": "other", "category": "Others", "amount": 1000, "note": "Hamza & Waleed Dinner"}, {"id": "id_gojb9d7", "date": "2026-11-16", "type": "other", "category": "Others", "amount": 10200, "note": "125 Maintenance"}, {"id": "id_zpo1mk9", "date": "2026-11-16", "type": "wash", "category": "Wash", "amount": 200, "note": ""}, {"id": "id_asmh3q4", "date": "2026-11-20", "type": "other", "category": "Others", "amount": 4000, "note": "Wedding Fuel"}, {"id": "id_f6tytwg", "date": "2026-11-30", "type": "car", "category": "Maintenance / Oil", "amount": 7000, "note": "Engine Oil"}, {"id": "id_woppz2m", "date": "2026-11-21", "type": "car", "category": "Other Expense", "amount": 20000, "note": "Engine Seals"}, {"id": "exp_jan2027_prevdue", "date": "2027-01-01", "sourceDate": "2026-12-31", "type": "prev_due", "category": "Prev Month Due", "isPrevMonthDue": true, "linkedTransferId": "tr_jan_2027_opening", "amount": 54789, "note": "Due from previous month"}, {"id": "exp_dec2026_nextmo", "date": "2026-12-31", "targetDate": "2027-01-01", "type": "next_month", "category": "Added to Next Month", "isAddedToNextMonth": true, "linkedTransferId": "tr_jan_2027_opening", "amount": 54789, "note": "Added to next month"}], "maintenance": [{"id": "id_8t2qap0", "receiptNo": "0033", "agent": "KK", "note": "Bumper", "amount": 2000, "done": true, "date": "2026-12-27"}, {"id": "id_wdmwv8k", "receiptNo": "0020", "agent": "KK", "note": "Challan", "amount": 2000, "done": false, "date": "2026-12-27"}, {"id": "id_u8ktv7i", "receiptNo": "0021", "agent": "KK", "note": "Air Press", "amount": 3000, "done": false, "date": "2026-12-27"}, {"id": "id_ac1ylx3", "receiptNo": "0020", "agent": "KK", "note": "Zunair", "amount": 3000, "done": false, "date": "2026-12-27"}], "customPages": [{"id": "cp_id_2ym2p33", "name": "Plot Remaining", "createdAt": "2026-12-29", "transactions": [{"id": "cpt_id_s1lr3j4", "type": "in", "category": "", "amount": 700000, "date": "2026-10-01", "note": "For House", "returned": false}, {"id": "cpt_id_gwg8uqo", "type": "out", "category": "Loan", "amount": 160000, "date": "2026-11-01", "note": "For Car Purchase", "returned": false}, {"id": "cpt_id_1cnunir", "type": "out", "category": "Loan", "amount": 70000, "date": "2026-11-01", "note": "Hamza for Home", "returned": false}, {"id": "cpt_id_4xkldm9", "type": "out", "category": "Loan", "amount": 100000, "date": "2026-11-01", "note": "Maida’s Engagement", "returned": false}, {"id": "cpt_id_pbcknd9", "type": "out", "category": "Loan", "amount": 20000, "date": "2026-11-01", "note": "Car Tracker", "returned": false}, {"id": "cpt_id_mszncdt", "type": "out", "category": "Home Spent", "amount": 55000, "date": "2026-11-01", "note": "Regal City Wooden Works", "returned": false}, {"id": "cpt_id_g1hgi9g", "type": "out", "category": "Home Spent", "amount": 15000, "date": "2026-11-01", "note": "Regal City Ceiling Work", "returned": false}, {"id": "cpt_id_7hh8g6m", "type": "out", "category": "Loan", "amount": 140000, "date": "2026-11-20", "note": "Farhan’s Wedding", "returned": false}, {"id": "cpt_id_62n7qoe", "type": "out", "category": "Loan", "amount": 30000, "date": "2026-11-20", "note": "Waleed Bus & Pocket Money", "returned": false}], "passwordHash": "1a262aed012e4be30524c035a9803ad42184147e0813ba37614c00d18d3d91ac"}, {"id": "cp_id_atmq5jv", "name": "Rana’s", "createdAt": "2026-12-29", "transactions": [{"id": "cpt_id_ytbiqd4", "type": "in", "category": "", "amount": 187000, "date": "2023-12-01", "note": "For Trading", "returned": false}, {"id": "cpt_id_rce161o", "type": "out", "category": "Other", "amount": 17500, "date": "2024-10-18", "note": "Returned ( Umair )", "returned": false}, {"id": "cpt_id_94ijq3z", "type": "out", "category": "Other", "amount": 100000, "date": "2025-10-24", "note": "Returned to Rana", "returned": false}], "passwordHash": "1a262aed012e4be30524c035a9803ad42184147e0813ba37614c00d18d3d91ac"}, {"id": "cp_id_nygkpcy", "name": "Rana’s Investment", "createdAt": "2026-12-29", "transactions": [{"id": "cpt_id_3tdpi46", "type": "in", "category": "", "amount": 1000000, "date": "2026-07-22", "note": "Investment", "returned": false}, {"id": "cpt_id_jleyojh", "type": "out", "category": "Other", "amount": 20000, "date": "2026-09-10", "note": "Returned ( Phone Instalment)", "returned": false}, {"id": "cpt_id_ve80of4", "type": "out", "category": "Other", "amount": 100000, "date": "2026-09-29", "note": "Returned to Brother Acc", "returned": false}], "passwordHash": "1a262aed012e4be30524c035a9803ad42184147e0813ba37614c00d18d3d91ac"}]};
+const SEED_VERSION_KEY = 'hamza_civicx_seed_2027_01_01_v3';
 
 function demoData() {
   return JSON.parse(JSON.stringify(EMBEDDED_BACKUP_DATA));
@@ -7507,7 +7544,7 @@ function renderBreakdown() {
         </div>
         ${m2mHeroBadge}
       </div>
-      <div class="ex-hero-val">${window.__hideAvail ? '•••••' : 'Rs. ' + fmt(availableBalance)}</div>
+      <div class="ex-hero-val" id="availBalVal">${window.__hideAvail ? '•••••' : 'Rs. ' + fmt(window.__availAnimDone ? availableBalance : 0)}</div>
       <div class="ex-hero-split">
         <div class="ex-hero-sub">
           <small>Pending Dues</small>
@@ -7520,6 +7557,50 @@ function renderBreakdown() {
       </div>
     </div>
   `;
+  const availValEl = document.getElementById('availBalVal');
+  window.__lastAvailTarget = availableBalance;
+  if (window.__availAnimRaf) { cancelAnimationFrame(window.__availAnimRaf); window.__availAnimRaf = null; }
+  const runAvailCountUp = (target) => {
+    const el = document.getElementById('availBalVal');
+    if (!el || window.__hideAvail) return;
+    const endVal = Number(target) || 0;
+    if (endVal === 0) {
+      el.textContent = 'Rs. 0';
+      window.__availAnimDone = true;
+      return;
+    }
+    const duration = 950;
+    const startTs = performance.now();
+    const tick = (now) => {
+      if (window.__hideAvail || !document.body.contains(el)) { window.__availAnimRaf = null; return; }
+      const p = Math.min(1, (now - startTs) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const current = Math.round(endVal * eased);
+      el.textContent = 'Rs. ' + fmt(current);
+      if (p < 1) {
+        window.__availAnimRaf = requestAnimationFrame(tick);
+      } else {
+        el.textContent = 'Rs. ' + fmt(endVal);
+        window.__availAnimRaf = null;
+        window.__availAnimDone = true;
+      }
+    };
+    window.__availAnimRaf = requestAnimationFrame(tick);
+  };
+  if (availValEl && !window.__hideAvail && !window.__availAnimDone) {
+    requestAnimationFrame(() => runAvailCountUp(availableBalance));
+  }
+  if (!window.__availVisBound) {
+    window.__availVisBound = true;
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !window.__hideAvail) {
+        window.__availAnimDone = false;
+        if (typeof window.__lastAvailTarget === 'number') {
+          runAvailCountUp(window.__lastAvailTarget);
+        }
+      }
+    });
+  }
   const eyeBtn = document.getElementById('toggleAvailEye');
   if (eyeBtn) eyeBtn.addEventListener('click', () => { window.__hideAvail = !window.__hideAvail; renderBreakdown(); });
 
@@ -10758,9 +10839,12 @@ ensureCustomPages();
 renderHeader();
 syncMonthLabels();
 renderBreakdown();
-renderCalendar();
 renderCustomPagesNav();
 updateBackupReminder();
+// Defer off-screen Calendar render so Dashboard opens instantaneously with zero jank
+const _deferCalInit = () => { try { renderCalendar(); } catch (_) {} };
+if ('requestIdleCallback' in window) requestIdleCallback(_deferCalInit, { timeout: 120 });
+else setTimeout(_deferCalInit, 30);
 
 const DRAFT_KEY = 'hamza_civicx_drafts_v1';
 function flushSaveAll() {
@@ -12013,6 +12097,7 @@ updateBackupReminder();
    SINGLE-FILE OFFLINE / PWA BOOTSTRAP
    ========================================================= */
 (function initSingleFilePWA() {
+  const _runPwaSetup = () => {
   const APP_NAME = 'Hamza — Civic X (DLF 087)';
   const SHORT_NAME = 'DLF 087';
 
@@ -12122,6 +12207,9 @@ updateBackupReminder();
     if (btn) btn.style.display = 'none';
     return true;
   };
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(_runPwaSetup, { timeout: 400 });
+  else setTimeout(_runPwaSetup, 120);
 })();
 </script>
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hamza-civicx-pwa-v1';
+const CACHE_NAME = 'hamza-civicx-pwa-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
